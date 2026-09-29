@@ -109,7 +109,6 @@ public class Game
     void Eat(Foods f)
     {
         hunger += HungerKiller(f);
-
         if (hunger > 100)
         {
             hunger = 100;
@@ -137,7 +136,6 @@ public class Game
     {
         hunger += 7;
         thirst += 7;
-
         if (hunger > 100)
         {
             hunger = 100;
@@ -146,7 +144,6 @@ public class Game
         {
             thirst = 100;
         }
-
         NextDay();
     }
 
@@ -165,35 +162,50 @@ public class Game
                     Console.WriteLine("You explored but found nothing.");
                     break;
                 case ExplorationEvents.Drink:
-                    Console.WriteLine("You found a drink");
+                    Drinks drinkFound = SortDrink();
+                    Console.WriteLine($"You found a drink: {drinkFound}");
+                    drinkInventory.Add(drinkFound);
+                    ShowDrinkInventory();
                     break;
                 case ExplorationEvents.Food:
-                    Console.WriteLine("You found a food");
+                    Foods foodFound = SortFood();
+                    Console.WriteLine($"You found a food: {foodFound}");
+                    foodInventory.Add(foodFound);
+                    ShowFoodInventory();
                     break;
                 case ExplorationEvents.AnimalBattle:
-                    Console.WriteLine("You battled with an animal.");
                     life -= 6;
                     if (life <= 0)
                     {
                         life = 0;
                     }
+                    Console.WriteLine($"You battled with an animal. Now your life is: {life}");
                     break;
                 case ExplorationEvents.ZombieAttack:
-                    Console.WriteLine("You were attacked by a zombie.");
-
                     life -= 10;
 
                     if (life <= 0)
                     {
                         life = 0;
                     }
+                    Console.WriteLine($"You were attacked by a zombie. Now your life is: {life}");
                     break;
                 case ExplorationEvents.MedicalKit:
-                    Console.WriteLine("You found a medical kit");
-                    life += 15;
-                    if (life >= 100)
+                    
+                    Console.WriteLine($"You found a medical kit. Your life is: {life}, you want use now? (yes or no)");
+                    string use = Console.ReadLine();
+                    if (use == "yes")
                     {
-                        life = 100;
+                        life += 15;
+                        if (life >= 100)
+                        {
+                            life = 100;
+                        }
+                        Console.WriteLine($"Now your life is: { life}");
+                    }
+                    else
+                    {
+
                     }
                     break;
             }
@@ -220,6 +232,24 @@ public class Game
         if (hunger > 50)
         {
             hunger -= 5;
+        }
+    }
+
+    public void ShowDrinkInventory()
+    {
+        Console.WriteLine("=== Drink Inventory ===");
+        foreach (Drinks item in drinkInventory)
+        {
+            Console.WriteLine(item);
+        }
+    }
+
+    public void ShowFoodInventory()
+    {
+        Console.WriteLine("=== Food Inventory ===");
+        foreach (Foods item in foodInventory)
+        {
+            Console.WriteLine(item);
         }
     }
 }
