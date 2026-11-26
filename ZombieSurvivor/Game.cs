@@ -4,7 +4,7 @@ using System.Collections.Generic;
 Game game = new Game();
 for (int i = 0; i < 10; i++)
 {
-    Console.WriteLine($"Exploration {i + 1}. ");
+    Console.WriteLine($"\nExploration {i + 1}. \n");
     game.Explore();
 }
 
@@ -191,7 +191,7 @@ public class Game
                     Console.WriteLine($"You were attacked by a zombie. Now your life is: {life}");
                     break;
                 case ExplorationEvents.MedicalKit:
-                    
+
                     Console.WriteLine($"You found a medical kit. Your life is: {life}, you want use now? (yes or no)");
                     string use = Console.ReadLine();
                     if (use == "yes")
@@ -201,11 +201,11 @@ public class Game
                         {
                             life = 100;
                         }
-                        Console.WriteLine($"Now your life is: { life}");
+                        Console.WriteLine($"Now your life is: {life}");
                     }
                     else
                     {
-
+                        int medicalKit = +1;
                     }
                     break;
             }
